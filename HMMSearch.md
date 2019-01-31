@@ -54,6 +54,7 @@ The most important number here is the first one, the sequence E-value. The E-val
 The next number, the bias, is a correction term for biased sequence composition that was applied to the sequence bit score. The only time you really need to pay attention to the bias value is when it’s large, on the same order of magnitude as the sequence bit score. Sometimes (rarely) the bias correction isn’t aggressive enough, and allows a non-homolog to retain too much score. Conversely, the bias correction can be too aggressive sometimes, causing you to miss homologs. You can turn the biased-composition score correction off. \
 The next three numbers are again an E-value, score, and bias, but only for the single best-scoring domain in the sequence, rather than the sum of all its identified domains. The rationale for this isn’t apparent in the globin example, because all the globins in this example consist of only a single globin domain. 
 
+***
 
 Исходники [hmmsearch.с](https://drive.google.com/file/d/1yakpmaKz-Ws5AcVZ1wmasUotqq6WloGG/view)\
 В [документации ](http://hmmer.org/documentation.html) есть man и guide
