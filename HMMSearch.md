@@ -11,16 +11,16 @@ HMMER User's guide is [here](http://eddylab.org/software/hmmer/Userguide.pdf).
 
 **Usage**\
 Piper.class -> Exctractor.class -> HmmsearchWrapper.class \
-В Piper.class  задаются argHmmsearch:
-* `hmmsearchPath` - путь к Hmmsearch
+In Piper.class  are set argHmmsearch:
+* `hmmsearchPath` - path to Hmmsearch
 * `-h - Help`; print a brief reminder of command line usage and all available options
 * hmmProfileFile -  File with profiles in it, to use eagh of them to search the target database of sequences
-* `seqdb` - database, file containing protein sequences - must be in hmmpgmd format - при установки внутри обертывания hmmsearch задается  как String CdsProFileName
+* `seqdb` - database, file containing protein sequences - must be in hmmpgmd format - when installed inside a wrapper hmmsearch, it sets like String CdsProFileName
 * `-E` - In the per-target output, report target sequences with an E-value of `<=<x>`. The default is 10. 0, meaning that on average, about 10 false positives will be reported per query, so you can see the top of the noise and decide for yourself if it’s really noise.
 * `--noali` - Omit the alignment section from the main output. This can greatly reduce the output volume
 * `--cut _ tc` - Use the TC (trusted cutoff) bit score thresholds in the model to set per-sequence (TC1) and per-domain (TC2) reporting and inclusion thresholds. TC thresholds are generally consid-ered to be the score of the lowest-scoring known true positivethat is above all known false positives
-* `--cpu - <n>` Set the number of parallel worker threads to `<n>`. On multicore machines, the default is 2. You can also control this number by setting an environment variable, `HMMER_NCPU`. There is also a master thread, so the actual number of threads that HMMER spawns is `<n>`+1. This option is not available if HMMER was compiled with POSIX threads support turned off. В качестве n используется `Integer.toString(threads)` \
-Параметров намного больше, но только эти используются, подробнее описаны [тут](http://eddylab.org/software/hmmer/Userguide.pdf), на случай если нужно будет дополнять.
+* `--cpu - <n>` Set the number of parallel worker threads to `<n>`. On multicore machines, the default is 2. You can also control this number by setting an environment variable, `HMMER_NCPU`. There is also a master thread, so the actual number of threads that HMMER spawns is `<n>`+1. This option is not available if HMMER was compiled with POSIX threads support turned off. As `n` is used `Integer.toString(threads)` \
+There are much more parameters, but only these are used. More information about parameters is  [here](http://eddylab.org/software/hmmer/Userguide.pdf), if you need to supplement them.
 
 **Use a  FASTA format flatfile** \
 hmmsearch accepts any FASTA file as target database input. It also accepts EMBL/UniProtKB text format, and Genbank format. It will automatically determine what format your file is in.
@@ -56,5 +56,5 @@ The next three numbers are again an E-value, score, and bias, but only for the s
 
 ***
 
-Исходники [hmmsearch.с](https://drive.google.com/file/d/1yakpmaKz-Ws5AcVZ1wmasUotqq6WloGG/view)\
-В [документации ](http://hmmer.org/documentation.html) есть man и guide
+Source code - [hmmsearch.с](https://drive.google.com/file/d/1yakpmaKz-Ws5AcVZ1wmasUotqq6WloGG/view)\
+There is man and guide in [documentation](http://hmmer.org/documentation.html)
