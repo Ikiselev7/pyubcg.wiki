@@ -17,3 +17,25 @@
 * mytest1.align.secY.codon.50.zZ.fasta = A FASTA file containing multiple alignment of a single gene (secY), codon aligned, 50% filtered with zZ+Unique id+zZ
 * finally3.UBCG_gsi(92).codon.50.label.nwk
 
+**Required parameters:**
+* `-bcg_dir`    directory for bcg files that you want to include in the alignment.
+
+**Optional parameters:**
+* `-out_dir`    : directory where all output files will be
+* `-a <string>`  : alignment method (default : codon).
+    * nt             : nucleotide sequence alignment
+    * aa             : amino acid sequence alignment
+    * codon      : codon-based alignment (output is nucleotide sequences, but alignment is carried out using 
+    amino acid sequences).
+    * codon12  : same as “codon” option but only 1st and 2nd nucleotides of a codon are selected. The 3rd 
+    position is usually of high variability.
+* `-t <integer>`      : number of threads to be used (default : 1)
+* `-f <integer>`      : set a filtering cutoff for gap-containing positions (default: 50)
+    * Enter 0~100
+    * 0 to select all alignment positions
+    * 100 to select positions that are present in all genomes
+    * 50 to select positions that are present in a half of genomes
+* `-prefix <string>`  : a prefix is to appended to all output files to recognize each different run. If you don’t designate, one will be generated automatically. e.g. john_115, mycoplasma_1
+* `-gsi_threshold`  : Threshold for Gene Support Index (GSI). 95 means 95%. (default = 95)
+* `-raxml` : Use RAxML for phylogeny reconstruction (Default: FastTree). Be aware that RAxML is much slower than FastTree.
+* `-zZ`  : Make zZ-formatted files. This additionally creates fasta/nwk files with zZ+uid+zZ format for the names of each genome
